@@ -287,3 +287,59 @@ versions back, so leave the seams visible rather than over-polishing.
    right, then backfill the rest.
 4. Apply the corrections above.
 5. Add the unverified badge and wire it to the four unverified jurisdictions.
+
+## Working across more than one computer
+
+Sid works from a Mac and a Windows PC. Everything needed to move between them
+is in the repository. Full steps are in `SETUP-OTHER-COMPUTER.md`.
+
+### "Get the latest from GitHub"
+
+When Sid says this, do all of the following.
+
+1. Check for local work that is not saved yet. If there is any, stop and ask
+   before pulling.
+2. Pull `main`. There are no nested repositories, so one pull covers everything.
+3. Merge `claude-memory/` into this computer's Claude memory folder for this
+   project. If the same note exists on both sides and they differ, ask which to
+   keep rather than choosing.
+4. If `policy-guide-web/pnpm-lock.yaml` changed, run `pnpm install` in
+   `policy-guide-web`.
+5. Report what changed in plain words.
+
+### "Save everything to GitHub"
+
+When Sid says this, treat it as his request to commit and push, which satisfies
+the standing rule that commits happen only when asked.
+
+1. Copy this computer's Claude memory notes for this project into
+   `claude-memory/`, dropping any `originSessionId` lines.
+2. Commit and push.
+3. If the change touches `docs/`, see the warning below first.
+4. There are no large files needing Google Drive. Nothing in this project is
+   close to the GitHub size limit. If that ever changes, say so rather than
+   uploading anything.
+
+### The live site warning
+
+`docs/` is the published website. Pushing any change inside `docs/` puts it in
+front of a national audience within seconds. Before any such push, run the
+posture check from `VERIFICATION.md` and the handoff, and get Sid's explicit go
+ahead. Pushing anywhere else does not touch the live site and needs no extra
+permission beyond his request to save.
+
+### How this fits the existing rules
+
+The existing preference is to report findings before making changes and to
+leave the seams visible. That still holds. "Save everything to GitHub" is a
+request to commit, not permission to tidy, rewrite or polish anything on the
+way through.
+
+### Two things in this file are out of date
+
+The file list and build steps above describe the v1 map, built from `data.js`
+and `template.html` through `gen-paths.js` and `build.js`. That artifact is
+still in the repository and still marked do not ship. The live site is a
+different build, in `policy-guide-web/`, published to `docs/index.html` by
+running `pnpm bundle`. Both descriptions are kept because the v1 corrections
+listed above have not all been carried across yet.

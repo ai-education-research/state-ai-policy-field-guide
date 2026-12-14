@@ -1,0 +1,27 @@
+# Keeps every computer seeing the same line endings.
+#
+# Why this file matters. The content builder finds the comparison matrix by
+# matching on two plain newlines. On a Windows checkout with the default
+# setting, that match fails, every state falls back to a placeholder, and the
+# posture count collapses to 52 "guidance" instead of 10/32/6/4. The build does
+# not fail. It just quietly miscolours the whole map. Forcing LF prevents that.
+
+# Text files use LF everywhere, including on Windows.
+* text=auto eol=lf
+
+# Captured evidence is stored byte for byte, exactly as it was downloaded.
+# Four of these files already carry Windows line endings. Normalising them
+# would alter the source record, which this project must never do.
+resources/** -text
+
+# Binary formats, never converted.
+*.pdf  binary
+*.docx binary
+*.pptx binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary

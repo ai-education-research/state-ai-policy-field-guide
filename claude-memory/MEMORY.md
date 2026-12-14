@@ -1,0 +1,2 @@
+- [Prefers plain over clever copy](prefers-plain-over-clever-copy.md) — when offering headline options, rank the least cryptic first
+- [No blame framing](no-blame-framing.md) — never cast higher ed, the professor, or AI as the party at fault; frame gaps structurally

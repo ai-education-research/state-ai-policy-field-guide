@@ -12,3 +12,9 @@ policy-guide-web/dist/
 # OS cruft
 .DS_Store
 *.swp
+
+# Office lock files. PowerPoint and Word drop these next to an open document.
+~$*
+
+# Per-computer Claude permission list. Machine specific, so it does not travel.
+.claude/settings.local.json
