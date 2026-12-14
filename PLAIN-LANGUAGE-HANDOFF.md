@@ -124,8 +124,9 @@ researcher.
    at fault. Frame gaps structurally. Students arrive with expectations; the
    information never crossed between the two systems.
 4. **Plainest wording wins**, every time. The author has rejected clever copy
-   repeatedly. See both memory files in
-   `~/.claude/projects/-Users-sidg-Downloads-K12-AI-Policies---Guide-for-Higher-Ed/memory/`.
+   repeatedly. See both memory files in `claude-memory/`, which travels with
+   the repository. Claude's own copy lives in a folder named after the
+   project's path, so it differs on every computer.
 5. **Do not invent facts.** Every claim must trace to the analysis file. Where
    guidance is voluntary, say so.
 6. **Leave the honest caveats in.** "Not captured in this project's records" is a

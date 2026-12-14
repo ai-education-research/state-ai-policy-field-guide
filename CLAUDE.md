@@ -301,11 +301,15 @@ When Sid says this, do all of the following.
    before pulling.
 2. Pull `main`. There are no nested repositories, so one pull covers everything.
 3. Merge `claude-memory/` into this computer's Claude memory folder for this
-   project. If the same note exists on both sides and they differ, ask which to
-   keep rather than choosing.
+   project. Ignore the `originSessionId` line when comparing, because the stored
+   copies have it removed and the local ones do not, so every note would look
+   changed. If a note still differs, ask which to keep rather than choosing.
 4. If `policy-guide-web/pnpm-lock.yaml` changed, run `pnpm install` in
    `policy-guide-web`.
-5. Report what changed in plain words.
+5. If this copy of the project was downloaded before 2026-12-14 and the
+   computer is a Windows PC, say so. Pulling will not repair line endings in an
+   older copy. It needs deleting and cloning again.
+6. Report what changed in plain words.
 
 ### "Save everything to GitHub"
 
@@ -324,8 +328,8 @@ the standing rule that commits happen only when asked.
 
 `docs/` is the published website. Pushing any change inside `docs/` puts it in
 front of a national audience within seconds. Before any such push, run the
-posture check from `VERIFICATION.md` and the handoff, and get Sid's explicit go
-ahead. Pushing anywhere else does not touch the live site and needs no extra
+posture check from `PLAIN-LANGUAGE-HANDOFF.md` section 6, which is the only
+place it is written down, and get Sid's explicit go ahead. Pushing anywhere else does not touch the live site and needs no extra
 permission beyond his request to save.
 
 ### How this fits the existing rules
@@ -341,5 +345,5 @@ The file list and build steps above describe the v1 map, built from `data.js`
 and `template.html` through `gen-paths.js` and `build.js`. That artifact is
 still in the repository and still marked do not ship. The live site is a
 different build, in `policy-guide-web/`, published to `docs/index.html` by
-running `pnpm bundle`. Both descriptions are kept because the v1 corrections
-listed above have not all been carried across yet.
+running `pnpm bundle`. Both are left in place rather than one being deleted,
+because which v1 corrections still matter has not been checked.
