@@ -177,6 +177,25 @@ If it prints `{"guidance":52}` instead, the line ending setting in step 3 was
 missed. Fix the setting, delete the folder, and clone again. The build gives no
 error when this goes wrong, which is why this check exists.
 
+### Tidy up after the check
+
+Building stamps the current time into the files it writes, so afterwards git
+will show four files as changed.
+
+```
+docs/index.html
+policy-guide-web/bundle.html
+policy-guide-web/release/index.html
+policy-guide-web/src/generated/content.json
+```
+
+Only the timestamp is different. The actual content is identical. Throw the
+rebuild away so you do not republish the site for no reason.
+
+```bash
+git checkout -- docs policy-guide-web
+```
+
 ---
 
 ## 8. Before you publish anything
